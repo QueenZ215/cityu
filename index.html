@@ -3,390 +3,500 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zoë T. Coolbaugh - Cybersecurity Portfolio</title>
+    <title>Zoë T. Coolbaugh | Cybersecurity & OT/ICS Portfolio</title>
     <style>
         :root {
-            --bg-color: #0d1117;
-            --card-bg: #161b22;
-            --border-color: #30363d;
-            --text-color: #c9d1d9;
-            --heading-color: #f0f6fc;
-            --accent-color: #58a6ff;
-            --accent-hover: #1f6feb;
-            --tag-bg: #21262d;
-            --tag-text: #8b949e;
+            --bg-main: #0b0f19;
+            --bg-card: #151c2c;
+            --bg-card-hover: #1e293b;
+            --border-color: #2a364f;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-green: #34d399;
+            --accent-purple: #a855f7;
+            --tag-bg: #1e293b;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
             line-height: 1.6;
             padding-bottom: 60px;
         }
 
-        header {
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        .header-content h1 {
-            color: var(--heading-color);
-            font-size: 2.5rem;
-            margin-bottom: 5px;
-        }
-
-        .header-content p.subtitle {
-            color: var(--accent-color);
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            font-size: 0.95rem;
-        }
-
-        .contact-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .contact-links a:hover {
-            color: var(--accent-color);
-        }
-
+        /* Top Navigation Bar */
         nav {
-            background-color: #161b22ee;
-            backdrop-filter: blur(8px);
+            background-color: rgba(21, 28, 44, 0.9);
+            backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
             border-bottom: 1px solid var(--border-color);
         }
 
         .nav-container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 20px;
+            padding: 1rem 2rem;
         }
 
-        .nav-links, .assignment-links {
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            text-decoration: none;
             display: flex;
-            gap: 15px;
+            align-items: center;
+            gap: 8px;
         }
 
-        .nav-links a, .assignment-links a {
-            color: var(--text-color);
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
             text-decoration: none;
             font-weight: 500;
-            font-size: 0.9rem;
-            padding: 5px 10px;
-            border-radius: 6px;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            font-size: 0.95rem;
+            transition: color 0.2s;
         }
 
         .nav-links a:hover {
-            background-color: var(--tag-bg);
-            color: var(--heading-color);
+            color: var(--accent-cyan);
         }
 
-        .assignment-links a {
-            background-color: var(--accent-color);
-            color: #ffffff;
+        /* Assignment Buttons */
+        .assignment-btn {
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+            color: #000 !important;
+            font-weight: 600 !important;
+            transition: transform 0.2s, box-shadow 0.2s !important;
         }
 
-        .assignment-links a:hover {
-            background-color: var(--accent-hover);
+        .assignment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
         }
 
+        /* Header / Hero Section */
+        header {
+            max-width: 1200px;
+            margin: 3rem auto 2rem;
+            padding: 0 2rem;
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, var(--bg-card), #0f172a);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple));
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+        }
+
+        .contact-item a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Main Container */
         .container {
-            max-width: 1100px;
-            margin: 30px auto 0;
-            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
         }
 
         section {
-            margin-bottom: 40px;
+            margin-bottom: 3.5rem;
         }
 
-        h2 {
-            color: var(--heading-color);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
-            margin-bottom: 20px;
+        .section-title {
             font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
         }
 
-        /* Summary */
-        .summary p {
-            font-size: 1.05rem;
-            line-height: 1.7;
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        /* Certifications & Badges */
+        .cert-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .cert-badge {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cert-badge span.dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
         }
 
         /* Technical Skills Matrix */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
         }
 
         .skill-card {
-            background-color: var(--card-bg);
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
+            border-radius: 10px;
+            padding: 1.5rem;
         }
 
         .skill-card h3 {
-            color: var(--accent-color);
-            font-size: 1.1rem;
-            margin-bottom: 10px;
+            font-size: 1.05rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
         }
 
-        .tags {
+        .tag-cloud {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 0.5rem;
         }
 
         .tag {
             background-color: var(--tag-bg);
-            color: var(--text-color);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.85rem;
             border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
         }
 
-        /* Interactive Filter */
-        .filter-container {
+        /* Filter Controls */
+        .filter-bar {
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
             flex-wrap: wrap;
         }
 
         .filter-btn {
-            background-color: var(--tag-bg);
-            color: var(--text-color);
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            padding: 6px 14px;
+            color: var(--text-secondary);
+            padding: 0.4rem 1rem;
             border-radius: 20px;
             cursor: pointer;
             font-size: 0.85rem;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
         }
 
         .filter-btn.active, .filter-btn:hover {
-            background-color: var(--accent-color);
-            color: #ffffff;
-            border-color: var(--accent-color);
+            background-color: var(--accent-cyan);
+            color: #000;
+            font-weight: 600;
+            border-color: var(--accent-cyan);
         }
 
-        /* Timeline Items */
-        .timeline-item {
-            background-color: var(--card-bg);
+        /* Experience Timeline Card */
+        .experience-card {
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            transition: transform 0.2s, border-color 0.2s;
         }
 
-        .timeline-item:hover {
-            border-color: var(--accent-color);
+        .experience-card:hover {
+            border-color: var(--accent-cyan);
         }
 
-        .timeline-header {
+        .exp-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 10px;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
         }
 
-        .timeline-title h3 {
-            color: var(--heading-color);
-            font-size: 1.2rem;
+        .exp-role {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
         }
 
-        .timeline-title .company {
-            color: var(--accent-color);
-            font-weight: 500;
+        .exp-company {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
-        .timeline-date {
+        .exp-date {
             font-size: 0.85rem;
-            color: var(--tag-text);
+            color: var(--text-secondary);
+            background-color: var(--tag-bg);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
         }
 
-        .timeline-body ul {
-            list-style-type: disc;
-            padding-left: 20px;
+        .exp-bullets {
+            list-style: none;
+            padding-left: 0;
         }
 
-        .timeline-body li {
-            margin-bottom: 8px;
+        .exp-bullets li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
         }
 
-        /* Grid Layouts for Education & Speaking */
-        .two-column {
+        .exp-bullets li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+        }
+
+        /* Grid for Projects & Education */
+        .two-column-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
         }
 
         .info-card {
-            background-color: var(--card-bg);
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
+            border-radius: 10px;
+            padding: 1.5rem;
         }
 
         .info-card h3 {
-            color: var(--heading-color);
             font-size: 1.1rem;
-            margin-bottom: 5px;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
         }
 
-        .info-card .sub-text {
-            color: var(--accent-color);
-            font-size: 0.9rem;
-            margin-bottom: 10px;
+        .info-card .sub-title {
+            color: var(--accent-cyan);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
         }
 
-        /* Modal */
-        .modal {
+        /* Modal styling */
+        .modal-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            z-index: 1000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 1rem;
         }
 
         .modal-content {
-            background-color: var(--card-bg);
+            background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 12px;
             max-width: 600px;
             width: 100%;
-            padding: 25px;
+            padding: 2rem;
             position: relative;
         }
 
-        .close-btn {
+        .modal-close {
             position: absolute;
-            top: 15px;
-            right: 15px;
+            top: 1rem; right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
             font-size: 1.5rem;
-            color: var(--text-color);
             cursor: pointer;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            margin-top: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: var(--accent-cyan);
+            color: #000;
         }
 
         @media (max-width: 768px) {
             .nav-container {
                 flex-direction: column;
-                gap: 10px;
+                gap: 1rem;
+                align-items: flex-start;
             }
-            .timeline-header {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .contact-grid {
                 flex-direction: column;
+                gap: 0.5rem;
             }
         }
     </style>
 </head>
 <body>
 
-    <header role="banner">
-        <div class="header-content">
-            <h1>Zoë T. Coolbaugh</h1>
-            <p class="subtitle">Cybersecurity Practitioner | OT/ICS, Offensive Security & AI Tooling</p>
-            <div class="contact-links">
-                <span>📍 Seattle, WA</span>
-                <a href="mailto:Zoe@zoec.me">✉️ Zoe@zoec.me</a>
-                <a href="https://www.ZoeC.me" target="_blank" rel="noopener">🌐 ZoeC.me</a>
-                <a href="https://linkedin.com/in/ZoeTCoolbaugh" target="_blank" rel="noopener">💼 LinkedIn</a>
-                <a href="https://github.com/QueenZ215" target="_blank" rel="noopener">💻 GitHub</a>
+    <!-- Header / Navigation -->
+    <nav role="navigation">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span>&lt;ZoeC /&gt;</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#summary">Summary</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="prompt.html" class="assignment-btn">Prompting Fundamentals</a></li>
+                <li><a href="gen-prompt.html" class="assignment-btn">Prompt Building</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header id="summary">
+        <div class="hero-card">
+            <h1 class="hero-title">Zoë T. Coolbaugh</h1>
+            <div class="hero-subtitle">Cybersecurity Practitioner | OT/ICS, Offensive Security & AI Tooling</div>
+            <p style="color: var(--text-secondary); font-size: 0.98rem; max-width: 900px;">
+                Cybersecurity practitioner with a background in the trades and a lifetime love of learning by taking things apart. I work across offensive security, incident response, OT/ICS, and AI-assisted security tooling—consulting, building CTFs, running autonomous red team agents, and contributing to federal research on critical infrastructure workforce development. My trades background isn't incidental to the OT work; understanding how industrial systems actually operate in the field shapes how I approach securing them.
+            </p>
+            <div class="contact-grid">
+                <div class="contact-item">📍 Seattle, WA</div>
+                <div class="contact-item">📞 (225) 316-4880</div>
+                <div class="contact-item">✉️ <a href="mailto:Zoe@zoec.me">Zoe@zoec.me</a></div>
+                <div class="contact-item">🌐 <a href="https://www.ZoeC.me" target="_blank" rel="noopener">ZoeC.me</a></div>
+                <div class="contact-item">💼 <a href="https://linkedin.com/in/ZoeTCoolbaugh" target="_blank" rel="noopener">LinkedIn</a></div>
+                <div class="contact-item">💻 <a href="https://github.com/QueenZ215" target="_blank" rel="noopener">GitHub</a></div>
             </div>
         </div>
     </header>
 
-    <nav role="navigation">
-        <div class="nav-container">
-            <div class="nav-links">
-                <a href="#summary">Summary</a>
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#education">Education</a>
-            </div>
-            <div class="assignment-links">
-                <a href="assignment1.html">Assignment 1</a>
-                <a href="assignment2.html">Assignment 2</a>
-            </div>
-        </div>
-    </nav>
-
     <main class="container">
-        
-        <!-- Summary -->
-        <section id="summary" class="summary">
-            <h2>Professional Summary</h2>
-            <p>
-                Cybersecurity practitioner with a background in the trades and a lifetime love of learning by taking things apart[cite: 1]. 
-                I work across offensive security, incident response, OT/ICS, and AI-assisted security tooling—consulting, building CTFs, 
-                running autonomous red team agents, and contributing to federal research on critical infrastructure workforce development[cite: 1]. 
-                My trades background isn't incidental to the OT work; understanding how industrial systems actually operate in the field shapes 
-                how I approach securing them[cite: 1]. Currently expanding into cloud security across AWS, Azure, and GCP[cite: 1].
-            </p>
-        </section>
 
         <!-- Certifications -->
         <section id="certifications">
-            <h2>Certifications & Awards</h2>
-            <div class="tags">
-                <span class="tag">GIAC: Certified Incident Handler (GCIH)</span>
-                <span class="tag">GIAC: Security Essentials (GSEC)</span>
-                <span class="tag">GIAC: Foundational Cybersecurity Technologies (GFACT)</span>
-                <span class="tag">CompTIA: A+</span>
-                <span class="tag">CompTIA: Security+</span>
-                <span class="tag">CompTIA: Pentest+</span>
-                <span class="tag">CompTIA: CySA+</span>
-                <span class="tag">Cisco: CCNA</span>
-                <span class="tag">WiCyS SANS Security Training Scholarship Awardee (2023)</span>
+            <h2 class="section-title">Certifications & Awards</h2>
+            <div class="cert-grid">
+                <div class="cert-badge"><span class="dot"></span> GIAC Certified Incident Handler (GCIH)</div>
+                <div class="cert-badge"><span class="dot"></span> GIAC Security Essentials (GSEC)</div>
+                <div class="cert-badge"><span class="dot"></span> GIAC Foundational Cybersecurity Tech (GFACT)</div>
+                <div class="cert-badge"><span class="dot"></span> CompTIA Security+</div>
+                <div class="cert-badge"><span class="dot"></span> CompTIA Pentest+</div>
+                <div class="cert-badge"><span class="dot"></span> CompTIA CySA+</div>
+                <div class="cert-badge"><span class="dot"></span> CompTIA A+</div>
+                <div class="cert-badge"><span class="dot"></span> Cisco CCNA</div>
+                <div class="cert-badge" style="border-color: var(--accent-purple);"><span class="dot" style="background-color: var(--accent-purple);"></span> WiCyS SANS Security Training Scholarship (2023)</div>
             </div>
         </section>
 
         <!-- Technical Skills -->
         <section id="skills">
-            <h2>Technical Skills</h2>
+            <h2 class="section-title">Technical Skills</h2>
             <div class="skills-grid">
                 <div class="skill-card">
                     <h3>Offensive Security</h3>
-                    <div class="tags">
+                    <div class="tag-cloud">
                         <span class="tag">Penetration Testing</span>
+                        <span class="tag">Vulnerability Assessment</span>
                         <span class="tag">Red Team Operations</span>
                         <span class="tag">OSINT</span>
                         <span class="tag">Metasploit</span>
@@ -399,12 +509,14 @@
                         <span class="tag">Kali Linux</span>
                     </div>
                 </div>
+
                 <div class="skill-card">
                     <h3>Defensive / Incident Response</h3>
-                    <div class="tags">
+                    <div class="tag-cloud">
                         <span class="tag">Incident Handling</span>
                         <span class="tag">Endpoint Hardening</span>
                         <span class="tag">Threat Hunting</span>
+                        <span class="tag">Security Operations</span>
                         <span class="tag">SIEM</span>
                         <span class="tag">Splunk</span>
                         <span class="tag">Wazuh</span>
@@ -413,9 +525,10 @@
                         <span class="tag">Wireshark</span>
                     </div>
                 </div>
+
                 <div class="skill-card">
                     <h3>OT / ICS</h3>
-                    <div class="tags">
+                    <div class="tag-cloud">
                         <span class="tag">OpenPLC</span>
                         <span class="tag">Modbus TCP</span>
                         <span class="tag">SCADA</span>
@@ -424,33 +537,36 @@
                         <span class="tag">OT Network Segmentation</span>
                     </div>
                 </div>
+
                 <div class="skill-card">
                     <h3>AI & Automation Pipelines</h3>
-                    <div class="tags">
-                        <span class="tag">Claude Code</span>
+                    <div class="tag-cloud">
+                        <span class="tag">Claude Code (Agentic)</span>
                         <span class="tag">Prompt Engineering</span>
                         <span class="tag">LLM Pipeline Design</span>
-                        <span class="tag">Human-in-the-Loop</span>
+                        <span class="tag">Human-in-the-Loop Validation</span>
                         <span class="tag">ChromaDB</span>
                         <span class="tag">Multi-Agent Orchestration</span>
                     </div>
                 </div>
+
                 <div class="skill-card">
                     <h3>Infrastructure & Cloud</h3>
-                    <div class="tags">
+                    <div class="tag-cloud">
                         <span class="tag">Proxmox VE</span>
                         <span class="tag">Active Directory</span>
                         <span class="tag">Samba 4</span>
                         <span class="tag">WireGuard</span>
                         <span class="tag">Docker</span>
                         <span class="tag">Nginx</span>
-                        <span class="tag">pfSense/OPNsense</span>
+                        <span class="tag">pfSense / OPNsense</span>
                         <span class="tag">AWS / Azure / GCP</span>
                     </div>
                 </div>
+
                 <div class="skill-card">
                     <h3>Languages & Frameworks</h3>
-                    <div class="tags">
+                    <div class="tag-cloud">
                         <span class="tag">Python</span>
                         <span class="tag">Bash</span>
                         <span class="tag">PowerShell</span>
@@ -467,127 +583,164 @@
             </div>
         </section>
 
-        <!-- Experience -->
+        <!-- Professional Experience -->
         <section id="experience">
-            <h2>Professional Experience</h2>
-            
-            <div class="filter-container">
-                <button class="filter-btn active" onclick="filterItems('all')">All</button>
-                <button class="filter-btn" onclick="filterItems('offensive')">Offensive/Red Team</button>
-                <button class="filter-btn" onclick="filterItems('ot')">OT/ICS</button>
-                <button class="filter-btn" onclick="filterItems('ai')">AI Pipelines</button>
+            <h2 class="section-title">Professional Experience</h2>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterExp('all', this)">All Roles</button>
+                <button class="filter-btn" onclick="filterExp('consulting', this)">Consulting & AI</button>
+                <button class="filter-btn" onclick="filterExp('secops', this)">SecOps & Defense</button>
+                <button class="filter-btn" onclick="filterExp('it', this)">IT & Support</button>
             </div>
 
-            <div id="experience-list">
-                <div class="timeline-item" data-category="offensive ot ai">
-                    <div class="timeline-header">
-                        <div class="timeline-title">
-                            <h3>Founder & Principal Consultant</h3>
-                            <div class="company">Zoetic Systems LLC - Seattle, WA</div>
+            <div id="experience-container">
+
+                <div class="experience-card" data-cat="consulting">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Founder & Principal Consultant</div>
+                            <div class="exp-company">Zoetic Systems LLC - Seattle, WA</div>
                         </div>
-                        <div class="timeline-date">June 2026 - Present</div>
+                        <div class="exp-date">June 2026 - Present</div>
                     </div>
-                    <div class="timeline-body">
-                        <ul>
-                            <li>Founded Zoetic Systems LLC for consulting work in offensive security, OT/ICS security, secure infrastructure, and privacy[cite: 1].</li>
-                            <li>Serving as Technical Intelligence Support on a 23-week federal research contract: designed OSINT discovery functions, co-architected a seven-stage AI-assisted human-validated collection pipeline, and built audit-grade provenance infrastructure[cite: 1].</li>
-                            <li>Engineered versioned LLM prompt systems for structured extraction with explicit-unknown handling and source-grounded citation audit trails to mitigate AI hallucination risk on federal deliverables[cite: 1].</li>
-                        </ul>
-                    </div>
+                    <ul class="exp-bullets">
+                        <li>Founded Zoetic Systems LLC to formalize independent consulting work in offensive security, OT/ICS security, secure infrastructure build-out, and privacy consulting.</li>
+                        <li>Serving as Technical Intelligence Support on a 23-week federal research contract: designed OSINT discovery, co-architected a 7-stage AI-assisted human-validated collection pipeline, and built audit-grade provenance infrastructure.</li>
+                        <li>Engineered versioned LLM prompt systems for structured extraction with explicit-unknown handling and source-grounded citation audit trails, mitigating AI hallucination risk on federal deliverables.</li>
+                        <li>Produced auditable methodology documentation covering search strategy, validation rules, AI usage/human oversight design, and edge-case decision logs.</li>
+                    </ul>
                 </div>
 
-                <div class="timeline-item" data-category="ai defensive">
-                    <div class="timeline-header">
-                        <div class="timeline-title">
-                            <h3>Fellow & Subcontractor</h3>
-                            <div class="company">SkarrNet Training Systems</div>
+                <div class="experience-card" data-cat="consulting">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Fellow & Subcontractor</div>
+                            <div class="exp-company">SkarrNet Training Systems</div>
                         </div>
-                        <div class="timeline-date">January 2026 - Present</div>
+                        <div class="exp-date">January 2026 - Present</div>
                     </div>
-                    <div class="timeline-body">
-                        <ul>
-                            <li>Designed and built the Curriculum Intelligence Injection Pipeline (CIIP)—a multi-agent AI system monitoring tech news and auto-drafting instructor-ready assignments[cite: 1].</li>
-                            <li>Built supporting infrastructure on a hardened Debian 12 VM: ChromaDB, Docker stack, Python orchestration, and multi-API integrations[cite: 1].</li>
-                            <li>Applied security architecture skills to on-premises AI lab planning: 4-VLAN network segmentation, OPNsense/Suricata/CrowdSec IDS stack, and Wazuh SIEM with AI-assisted threat hunting[cite: 1].</li>
-                        </ul>
-                    </div>
+                    <ul class="exp-bullets">
+                        <li>Designed and built the SkarrNet Curriculum Intelligence Injection Pipeline (CIIP) – a multi-agent AI system monitoring tech news, mapping stories to learning objectives, and auto-drafting assignments for human review.</li>
+                        <li>Built infrastructure on a hardened Debian 12 VM: ChromaDB vector DB, Docker stack, Python orchestration, and API integrations (Anthropic, OpenAI, Perplexity, Notion). Conducted NIST SP 800-53 / AI RMF / CSF compliance audits.</li>
+                        <li>Architected SIMS (SkarrNet Intelligence & Monitoring System) content pipeline with mandatory human review gates.</li>
+                        <li>Designed Model Context Protocol (MCP) integration architecture utilizing Python FastMCP servers wrapping pipeline scripts.</li>
+                        <li>Planned on-premises AI lab with 4-VLAN network segmentation, OPNsense/Suricata/CrowdSec IDS stack, Wazuh SIEM, and Authentik SAML/OIDC identity federation.</li>
+                        <li>Co-facilitated digital literacy instruction for formerly incarcerated BIPOC adults pursuing IC3 certification in Los Angeles.</li>
+                    </ul>
                 </div>
 
-                <div class="timeline-item" data-category="defensive">
-                    <div class="timeline-header">
-                        <div class="timeline-title">
-                            <h3>IT Help Desk Support</h3>
-                            <div class="company">TEKsystems - Dell TBC Account</div>
+                <div class="experience-card" data-cat="it">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">IT Help Desk Support</div>
+                            <div class="exp-company">TEKsystems - Dell TBC Account</div>
                         </div>
-                        <div class="timeline-date">May 2023 - July 2026</div>
+                        <div class="exp-date">May 2023 - July 2026</div>
                     </div>
-                    <div class="timeline-body">
-                        <ul>
-                            <li>Primary technical support for manufacturing floor personnel across hardware, software, and network issues in a fast-paced production environment[cite: 1].</li>
-                            <li>Managed requests via ServiceNow, deployed software updates to manufacturing systems, and installed wireless access points[cite: 1].</li>
-                        </ul>
-                    </div>
+                    <ul class="exp-bullets">
+                        <li>Provided primary technical support for manufacturing floor personnel across hardware, software, and network issues in a fast-paced production environment.</li>
+                        <li>Installed and configured wireless access points; managed and prioritized support requests via ServiceNow; deployed software updates and patches to manufacturing systems.</li>
+                    </ul>
                 </div>
 
-                <div class="timeline-item" data-category="defensive">
-                    <div class="timeline-header">
-                        <div class="timeline-title">
-                            <h3>Information Security Consultant</h3>
-                            <div class="company">M2 Information Systems</div>
+                <div class="experience-card" data-cat="secops">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Information Security Consultant</div>
+                            <div class="exp-company">M2 Information Systems</div>
                         </div>
-                        <div class="timeline-date">June 2024 - August 2025</div>
+                        <div class="exp-date">June 2024 - August 2025</div>
                     </div>
-                    <div class="timeline-body">
-                        <ul>
-                            <li>Conducted security assessments, vulnerability audits, and risk modeling[cite: 1].</li>
-                            <li>Participated in compliance assessments ensuring adherence to NIST frameworks and HIPAA regulations for healthcare data protection[cite: 1].</li>
-                        </ul>
-                    </div>
+                    <ul class="exp-bullets">
+                        <li>Conducted security assessments and audits to identify vulnerabilities and recommend remediation strategies.</li>
+                        <li>Performed risk assessments and threat modeling; ensured adherence to NIST framework and HIPAA compliance for healthcare data protection.</li>
+                    </ul>
                 </div>
+
+                <div class="experience-card" data-cat="it">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Student Help Desk Support & Network Caretaker</div>
+                            <div class="exp-company">Everett Community College & EUUC</div>
+                        </div>
+                        <div class="exp-date">2022 - Present</div>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Supported college students with hardware, software, and account issues; logged and routed interactions via ticketing workflows.</li>
+                        <li>Maintains network infrastructure, documents system topologies, and implements upgrades for Edmonds Unitarian Universalist Congregation.</li>
+                    </ul>
+                </div>
+
             </div>
         </section>
 
-        <!-- Projects & Research -->
+        <!-- Projects & Research Highlights -->
         <section id="projects">
-            <h2>Projects & Research Highlights</h2>
-            <div class="two-column">
+            <h2 class="section-title">Projects & Research</h2>
+            <div class="two-column-grid">
                 <div class="info-card">
-                    <h3>Home Lab Infrastructure</h3>
-                    <div class="sub-text">Proxmox VE, Active Directory, OT Sandbox, Autonomous Red Team</div>
-                    <p>Dell PowerEdge R820 cluster running segmented networks, hybrid AD deployments, dedicated OT/ICS virtualized PLCs (OpenPLC), and an autonomous Kali Linux red team agent on Claude Code[cite: 1].</p>
-                    <button class="filter-btn" style="margin-top:10px" onclick="openModal('Lab Details', 'Includes Security Onion switch mirrors, Wazuh host monitoring, cross-platform AD replication with Samba 4, and an OPNsense firewall setup[cite: 1].')">View Stack</button>
+                    <h3>Enterprise Home Lab & Autonomous Red Team</h3>
+                    <div class="sub-title">Proxmox VE | Active Directory | OT/ICS Sandbox</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                        Dell PowerEdge R820 hosting multi-segmented networks, Alpine Linux firewall, and WireGuard VPN. Features 3 Active Directory environments, dedicated OT/ICS OpenPLC virtualization, and Security Onion/Wazuh SIEM monitoring. Deployed an autonomous red team agent built on Claude Code running on Kali Linux.
+                    </p>
+                    <button class="action-btn" onclick="showModal('Home Lab Architecture', 'Architecture includes cross-platform AD replication (Windows Server 2022 + Samba 4), Kerberos auth, SYSVOL sync via systemd-managed rsync, sandboxed malware analysis VMs, and self-hosted Nginx/Authentik services.')">View Architecture Details</button>
                 </div>
+
                 <div class="info-card">
-                    <h3>Digital Butterfly Cyber Challenge</h3>
-                    <div class="sub-text">2025 CISSE Colloquium CTF</div>
-                    <p>Designed and deployed an OT/ICS CTF featuring physical PLC challenges (Siemens M221) and digital Modbus TCP server tracks with CTFd on GCP[cite: 1].</p>
-                    <button class="filter-btn" style="margin-top:10px" onclick="openModal('CTF Details', '25 registered players, 12 solved Tier 2 challenges, and 1 player completed all challenges via Termux on an Android phone[cite: 1].')">View Results</button>
+                    <h3>Digital Butterfly Cyber Challenge CTF</h3>
+                    <div class="sub-title">2025 CISSE Colloquium</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                        Designed and deployed an OT/ICS CTF within 3 weeks. Engineered physical PLC tracks (Siemens M221 Modbus TCP) alongside custom Python pymodbus multi-player servers, Flask flag validation, Docker stack, and CTFd on GCP.
+                    </p>
+                    <button class="action-btn" onclick="showModal('CTF Metrics', '25 registered players, 12 solved Tier 2 challenges, and 1 player successfully completed all challenges on an Android phone using Termux!')">View Event Stats</button>
+                </div>
+
+                <div class="info-card">
+                    <h3>Collegiate Cyber Defense Competition (CCDC)</h3>
+                    <div class="sub-title">Pacific Rim Blue Team (2025 & 2026)</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                        Took ownership of Active Directory defense both years. Hardened EOL Windows Server 2012 DC during 2026 competition. Rebuilt the 2025 environment from scratch on personal lab infrastructure for team practice.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>HackTheBox & Offensive Labs</h3>
+                    <div class="sub-title">Continuous Practical Skill Development</div>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                        12 user owns and 8 root owns across Windows and Linux target machines. 10 standalone challenges completed across reversing, cryptography, pwn, and web exploitation categories.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Education & Engagement -->
-        <section id="education" class="two-column">
+        <!-- Education & Speaking -->
+        <section id="education" class="two-column-grid">
             <div>
-                <h2>Education</h2>
-                <div class="info-card" style="margin-bottom: 15px;">
+                <h2 class="section-title">Education</h2>
+                <div class="info-card" style="margin-bottom: 1rem;">
                     <h3>Bachelor of Science in Cybersecurity</h3>
-                    <div class="sub-text">Bellevue College | Expected Dec 2026</div>
+                    <div class="sub-title">Bellevue College | Expected Dec 2026</div>
                 </div>
                 <div class="info-card">
                     <h3>Associate's Degree in Information Technology</h3>
-                    <div class="sub-text">Everett Community College | June 2024</div>
-                    <p style="font-size: 0.85rem; color: var(--tag-text);">AAS-T, ATA, Network Administrator & Systems Administrator Certificates[cite: 1]</p>
+                    <div class="sub-title">Everett Community College | June 2024</div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                        AAS-T, ATA, Network Administrator Certificate, Systems Administrator Certificate.
+                    </p>
                 </div>
             </div>
+
             <div>
-                <h2>Speaking & Leadership</h2>
+                <h2 class="section-title">Speaking & Outreach</h2>
                 <div class="info-card">
-                    <ul style="padding-left: 15px;">
-                        <li><strong>DEF CON 33:</strong> ICS Village Scholarship Volunteer[cite: 1]</li>
-                        <li><strong>International Visitor Leadership Program (2024):</strong> OT/ICS Cybersecurity Strategies[cite: 1]</li>
-                        <li><strong>EnergySec Security Summit (2023):</strong> SCADA Lab Sessions[cite: 1]</li>
-                        <li><strong>CCDC Competitor (2025, 2026):</strong> Pacific Rim Blue Team (Active Directory Lead)[cite: 1]</li>
+                    <ul class="exp-bullets">
+                        <li><strong>DEF CON 33:</strong> ICS Village Scholarship ICS training outreach volunteer.</li>
+                        <li><strong>IVLP 2024:</strong> Strategies for Expanding Cybersecurity into Operational Technology.</li>
+                        <li><strong>TrailBlazers Youth:</strong> Intro to Cybersecurity & STEM (EvCC 2024).</li>
+                        <li><strong>EnergySec Summit 2023:</strong> SCADA Lab Sessions.</li>
+                        <li><strong>PNW Safety Symposium:</strong> Public Safety & Cybersecurity Intersection.</li>
                     </ul>
                 </div>
             </div>
@@ -595,56 +748,45 @@
 
     </main>
 
-    <!-- Modal Element -->
-    <div id="modal" class="modal">
+    <!-- Interactive Modal -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal(event)">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal()">&times;</span>
-            <h3 id="modal-title" style="color: var(--heading-color); margin-bottom: 10px;">Details</h3>
-            <p id="modal-body"></p>
+            <button class="modal-close" onclick="closeModal(event, true)">&times;</button>
+            <h3 id="modal-title" style="color: var(--accent-cyan); margin-bottom: 0.8rem;"></h3>
+            <p id="modal-body" style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;"></p>
         </div>
     </div>
 
+    <!-- Embedded JavaScript -->
     <script>
-        // Interactive Filtering for Experience Items
-        function filterItems(category) {
+        // Experience Filter Functionality
+        function filterExp(category, btnElement) {
             const buttons = document.querySelectorAll('.filter-btn');
             buttons.forEach(btn => btn.classList.remove('active'));
-            
-            event.target.classList.add('active');
+            btnElement.classList.add('active');
 
-            const items = document.querySelectorAll('#experience-list .timeline-item');
-            items.forEach(item => {
-                if (category === 'all') {
-                    item.style.display = 'block';
+            const cards = document.querySelectorAll('#experience-container .experience-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-cat') === category) {
+                    card.style.display = 'block';
                 } else {
-                    const categories = item.getAttribute('data-category').split(' ');
-                    if (categories.includes(category)) {
-                        item.style.display = 'block';
-                    } else {
-                        item.style.display = 'none';
-                    }
+                    card.style.display = 'none';
                 }
             });
         }
 
-        // Modal Handler
-        function openModal(title, text) {
+        // Modal Functionality
+        function showModal(title, bodyText) {
             document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-body').innerText = text;
-            document.getElementById('modal').style.display = 'flex';
+            document.getElementById('modal-body').innerText = bodyText;
+            document.getElementById('modal-overlay').style.display = 'flex';
         }
 
-        function closeModal() {
-            document.getElementById('modal').style.display = 'none';
-        }
-
-        // Close modal when clicking outside content
-        window.onclick = function(event) {
-            const modal = document.getElementById('modal');
-            if (event.target === modal) {
-                closeModal();
+        function closeModal(event, force = false) {
+            if (force || event.target.id === 'modal-overlay') {
+                document.getElementById('modal-overlay').style.display = 'none';
             }
-        };
+        }
     </script>
 </body>
 </html>
